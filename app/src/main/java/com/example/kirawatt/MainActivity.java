@@ -1,10 +1,14 @@
 package com.example.kirawatt;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -25,7 +29,17 @@ public class MainActivity extends AppCompatActivity {
     private TextView messageText;
     private TextView totalChargesText;
     private TextView finalCostText;
+    private Button saveBillButton;
     private BillDatabaseHelper databaseHelper;
+
+    private boolean calculationReady = false;
+    private boolean estimateDisplayed = false;
+
+    private String pendingMonth;
+    private int pendingUnits;
+    private int pendingRebate;
+    private double pendingTotalCharges;
+    private double pendingFinalCost;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +54,7 @@ public class MainActivity extends AppCompatActivity {
         messageText = findViewById(R.id.messageText);
         totalChargesText = findViewById(R.id.totalChargesText);
         finalCostText = findViewById(R.id.finalCostText);
+        saveBillButton = findViewById(R.id.saveBillButton);
         databaseHelper = new BillDatabaseHelper(this);
 
         String[] months = {
@@ -78,12 +93,59 @@ public class MainActivity extends AppCompatActivity {
         );
         monthSpinner.setAdapter(monthAdapter);
 
+        saveBillButton.setEnabled(false);
+        updateSaveButtonStyle(false);
+
+        monthSpinner.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+                    private boolean firstSelection = true;
+
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id) {
+                        if (firstSelection) {
+                            firstSelection = false;
+                        } else {
+                            invalidateEstimate();
+                        }
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                }
+        );
+
+        unitsInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(
+                    CharSequence text, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence text, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable text) {
+                unitsInput.setError(null);
+                invalidateEstimate();
+            }
+        });
+
         rebateSeekBar.setOnSeekBarChangeListener(
                 new SeekBar.OnSeekBarChangeListener() {
                     @Override
                     public void onProgressChanged(
                             SeekBar seekBar, int progress, boolean fromUser) {
                         rebateLabel.setText("Rebate: " + progress + "%");
+                        if (fromUser) {
+                            invalidateEstimate();
+                        }
                     }
 
                     @Override
@@ -97,8 +159,9 @@ public class MainActivity extends AppCompatActivity {
         );
 
         Button calculateButton = findViewById(R.id.calculateButton);
-        calculateButton.setText("Calculate and save bill");
-        calculateButton.setOnClickListener(view -> calculateAndSaveBill());
+        calculateButton.setOnClickListener(view -> calculateBill());
+
+        saveBillButton.setOnClickListener(view -> saveBill());
 
         Button savedBillsButton = findViewById(R.id.savedBillsButton);
         savedBillsButton.setOnClickListener(view ->
@@ -117,7 +180,7 @@ public class MainActivity extends AppCompatActivity {
         );
     }
 
-    private void calculateAndSaveBill() {
+    private void calculateBill() {
         String unitsText = unitsInput.getText().toString().trim();
 
         if (unitsText.isEmpty()) {
@@ -144,37 +207,89 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        double totalCharges = calculateCharges(units);
-        int rebatePercent = rebateSeekBar.getProgress();
-        double finalCost = totalCharges * (1 - rebatePercent / 100.0);
-        String month = monthSpinner.getSelectedItem().toString();
+        pendingMonth = monthSpinner.getSelectedItem().toString();
+        pendingUnits = units;
+        pendingRebate = rebateSeekBar.getProgress();
+        pendingTotalCharges = calculateCharges(units);
+        pendingFinalCost = pendingTotalCharges
+                * (1 - pendingRebate / 100.0);
 
         DecimalFormat moneyFormat = new DecimalFormat("#,##0.###");
 
         totalChargesText.setText(
-                "Total charges: RM " + moneyFormat.format(totalCharges)
+                "Total charges: RM "
+                        + moneyFormat.format(pendingTotalCharges)
         );
         finalCostText.setText(
-                "Estimated cost: RM " + moneyFormat.format(finalCost)
+                "Estimated cost: RM "
+                        + moneyFormat.format(pendingFinalCost)
         );
 
+        calculationReady = true;
+        estimateDisplayed = true;
+        saveBillButton.setEnabled(true);
+        saveBillButton.setText("Save bill");
+        updateSaveButtonStyle(true);
+
+        messageText.setText(
+                "Review the estimate above, then tap Save bill."
+        );
+    }
+
+    private void saveBill() {
+        if (!calculationReady) {
+            messageText.setText("Calculate the bill before saving it.");
+            return;
+        }
+
         long savedBillId = databaseHelper.insertBill(
-                month,
-                units,
-                rebatePercent,
-                totalCharges,
-                finalCost
+                pendingMonth,
+                pendingUnits,
+                pendingRebate,
+                pendingTotalCharges,
+                pendingFinalCost
         );
 
         if (savedBillId == -1) {
             messageText.setText(
-                    "Estimate calculated, but it could not be saved."
+                    "The bill could not be saved. Please try again."
             );
-        } else {
-            messageText.setText(
-                    "Estimate for " + month + " calculated and saved."
-            );
+            return;
         }
+
+        calculationReady = false;
+        saveBillButton.setEnabled(false);
+        saveBillButton.setText("Bill saved");
+        updateSaveButtonStyle(false);
+        messageText.setText("Bill for " + pendingMonth + " saved.");
+    }
+
+    private void invalidateEstimate() {
+        if (!estimateDisplayed) {
+            return;
+        }
+
+        calculationReady = false;
+        estimateDisplayed = false;
+        saveBillButton.setEnabled(false);
+        saveBillButton.setText("Save bill (calculate first)");
+        updateSaveButtonStyle(false);
+
+        totalChargesText.setText("Total charges: RM 0.00");
+        finalCostText.setText("Estimated cost: RM 0.00");
+        messageText.setText(
+                "Inputs changed. Calculate again before saving."
+        );
+    }
+
+    private void updateSaveButtonStyle(boolean enabled) {
+        int color = enabled
+                ? Color.parseColor("#174A45")
+                : Color.parseColor("#AABDB6");
+
+        saveBillButton.setBackgroundTintList(
+                ColorStateList.valueOf(color)
+        );
     }
 
     private double calculateCharges(int units) {

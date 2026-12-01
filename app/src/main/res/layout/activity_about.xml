@@ -47,7 +47,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:text="Replace this icon with your photo"
-            android:textColor="#111111"
+            android:textColor="#61716C"
             android:textSize="13sp" />
 
         <TextView
@@ -79,7 +79,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Course: CDCS240 - BACHELOR OF INFORMATION TECHNOLOGY (HONS.)"
+            android:text="CDCS240 - BACHELOR OF INFORMATION TECHNOLOGY (HONS.)"
             android:textColor="#111111"
             android:textSize="16sp" />
 
@@ -96,7 +96,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="KiraWatt estimates monthly electricity charges using the tariff blocks in the ICT602 assignment. It also applies a rebate and saves estimates on this device."
+            android:text="KiraWatt estimates monthly electricity charges using the tariff blocks in the ICT602 assignment. It applies a rebate and lets you review an estimate before saving it on this device."
             android:textColor="#111111"
             android:textSize="15sp" />
 
@@ -114,7 +114,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:lineSpacingExtra="4dp"
-            android:text="1. Choose a billing month.\n2. Enter electricity usage from 1 to 1,000 kWh.\n3. Choose a rebate from 0% to 5% using the slider.\n4. Tap Calculate bill to see and save the estimate.\n5. Open Saved bills and tap an estimate to view, edit, or delete it."
+            android:text="1. Choose a billing month.\n2. Enter electricity usage from 1 to 1,000 kWh.\n3. Choose a rebate from 0% to 5% using the slider.\n4. Tap Calculate bill and review the estimate.\n5. Tap Save bill to store it.\n6. Open Saved bills and tap an estimate to view, edit, or delete it."
             android:textColor="#111111"
             android:textSize="15sp" />
 

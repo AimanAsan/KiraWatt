@@ -36,13 +36,42 @@
             android:textSize="14sp"
             android:textStyle="bold" />
 
-        <Spinner
-            android:id="@+id/monthSpinner"
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Tap the box to choose a month"
+            android:textColor="#61716C"
+            android:textSize="13sp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
             android:layout_marginTop="6dp"
-            android:minHeight="48dp"
-            android:popupBackground="#FFFFFF" />
+            android:background="@drawable/month_spinner_box">
+
+            <Spinner
+                android:id="@+id/monthSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:paddingStart="12dp"
+                android:paddingEnd="42dp"
+                android:popupBackground="#FFFFFF"
+                android:spinnerMode="dropdown" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="14dp"
+                android:clickable="false"
+                android:focusable="false"
+                android:gravity="center"
+                android:text="▼"
+                android:textColor="#174A45"
+                android:textSize="14sp" />
+        </FrameLayout>
 
         <TextView
             android:layout_width="match_parent"
@@ -104,12 +133,24 @@
             android:textAllCaps="false"
             android:textColor="#FFFFFF" />
 
+        <Button
+            android:id="@+id/saveBillButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#AABDB6"
+            android:enabled="false"
+            android:minHeight="52dp"
+            android:text="Save bill (calculate first)"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+
         <TextView
             android:id="@+id/messageText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:text="Enter your usage, choose a rebate, then calculate."
+            android:text="Calculate first, review the estimate, then save it."
             android:textColor="#61716C"
             android:textSize="14sp" />
 
