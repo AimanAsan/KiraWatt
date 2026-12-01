@@ -47,7 +47,7 @@
             android:layout_marginTop="8dp"
             android:gravity="center"
             android:text="Replace this icon with your photo"
-            android:textColor="#61716C"
+            android:textColor="#111111"
             android:textSize="13sp" />
 
         <TextView
@@ -79,7 +79,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Course: ICT602 - Mobile Technology and Development"
+            android:text="Course: CDCS240 - BACHELOR OF INFORMATION TECHNOLOGY (HONS.)"
             android:textColor="#111111"
             android:textSize="16sp" />
 
@@ -113,8 +113,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="1. Choose a billing month.\n2. Enter electricity usage from 1 to 1,000 kWh.\n3. Choose a rebate from 0% to 5% using the slider.\n4. Tap Calculate bill to see and save the estimate.\n5. Open Saved bills and tap an estimate to view, edit, or delete it."
             android:lineSpacingExtra="4dp"
+            android:text="1. Choose a billing month.\n2. Enter electricity usage from 1 to 1,000 kWh.\n3. Choose a rebate from 0% to 5% using the slider.\n4. Tap Calculate bill to see and save the estimate.\n5. Open Saved bills and tap an estimate to view, edit, or delete it."
             android:textColor="#111111"
             android:textSize="15sp" />
 
