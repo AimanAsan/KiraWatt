@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FBF7EF"
@@ -38,7 +39,7 @@
             android:contentDescription="Temporary photo placeholder"
             android:padding="24dp"
             android:src="@android:drawable/ic_menu_camera"
-            android:tint="#174A45" />
+            app:tint="#174A45" />
 
         <TextView
             android:layout_width="match_parent"
@@ -62,16 +63,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Full name: Replace with your full name"
-            android:textColor="#33423D"
+            android:text="Full name: MUHAMMAD AIMAN BIN ASAN"
+            android:textColor="#111111"
             android:textSize="16sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:text="Student ID: Replace with your student ID"
-            android:textColor="#33423D"
+            android:text="Student ID: 2024680952"
+            android:textColor="#111111"
             android:textSize="16sp" />
 
         <TextView
@@ -79,7 +80,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:text="Course: ICT602 - Mobile Technology and Development"
-            android:textColor="#33423D"
+            android:textColor="#111111"
             android:textSize="16sp" />
 
         <TextView
@@ -96,7 +97,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:text="KiraWatt estimates monthly electricity charges using the tariff blocks in the ICT602 assignment. It also applies a rebate and saves estimates on this device."
-            android:textColor="#33423D"
+            android:textColor="#111111"
             android:textSize="15sp" />
 
         <TextView
@@ -114,7 +115,7 @@
             android:layout_marginTop="8dp"
             android:text="1. Choose a billing month.\n2. Enter electricity usage from 1 to 1,000 kWh.\n3. Choose a rebate from 0% to 5% using the slider.\n4. Tap Calculate bill to see and save the estimate.\n5. Open Saved bills and tap an estimate to view, edit, or delete it."
             android:lineSpacingExtra="4dp"
-            android:textColor="#33423D"
+            android:textColor="#111111"
             android:textSize="15sp" />
 
         <TextView
@@ -131,11 +132,12 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="https://github.com/your-username/kirawatt"
-            android:textColor="#087E9B"
-            android:textSize="15sp"
             android:autoLink="web"
-            android:linksClickable="true" />
+            android:linksClickable="true"
+            android:text="https://github.com/AimanAsan/KiraWatt"
+            android:textColor="#111111"
+            android:textColorLink="#111111"
+            android:textSize="15sp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -143,7 +145,7 @@
             android:layout_marginTop="24dp"
             android:gravity="center"
             android:text="Copyright © 2026 KiraWatt"
-            android:textColor="#61716C"
+            android:textColor="#111111"
             android:textSize="13sp" />
 
     </LinearLayout>
