@@ -1,7 +1,10 @@
 package com.example.kirawatt;
 
 import android.database.Cursor;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -50,11 +53,31 @@ public class BillDetailsActivity extends AppCompatActivity {
         finalCostText = findViewById(R.id.finalCostText);
         messageText = findViewById(R.id.messageText);
 
-        ArrayAdapter<String> monthAdapter = new ArrayAdapter<>(
+        ArrayAdapter<String> monthAdapter = new ArrayAdapter<String>(
                 this,
                 android.R.layout.simple_spinner_item,
                 months
-        );
+        ) {
+            @Override
+            public View getView(
+                    int position, View convertView, ViewGroup parent) {
+                View row = super.getView(position, convertView, parent);
+                ((TextView) row).setTextColor(Color.BLACK);
+                return row;
+            }
+
+            @Override
+            public View getDropDownView(
+                    int position, View convertView, ViewGroup parent) {
+                View row = super.getDropDownView(
+                        position, convertView, parent
+                );
+                ((TextView) row).setTextColor(Color.BLACK);
+                row.setBackgroundColor(Color.WHITE);
+                return row;
+            }
+        };
+
         monthAdapter.setDropDownViewResource(
                 android.R.layout.simple_spinner_dropdown_item
         );
