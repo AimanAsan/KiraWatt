@@ -1,10 +1,14 @@
 package com.example.kirawatt;
 
+import android.content.res.ColorStateList;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -30,7 +34,17 @@ public class BillDetailsActivity extends AppCompatActivity {
     private TextView totalChargesText;
     private TextView finalCostText;
     private TextView messageText;
+    private Button saveChangesButton;
+
     private long billId;
+    private boolean estimateReadyToSave = false;
+    private boolean firstMonthSelection = true;
+
+    private String pendingMonth;
+    private int pendingUnits;
+    private int pendingRebate;
+    private double pendingTotalCharges;
+    private double pendingFinalCost;
 
     private final String[] months = {
             "January", "February", "March", "April",
@@ -52,7 +66,24 @@ public class BillDetailsActivity extends AppCompatActivity {
         totalChargesText = findViewById(R.id.totalChargesText);
         finalCostText = findViewById(R.id.finalCostText);
         messageText = findViewById(R.id.messageText);
+        saveChangesButton = findViewById(R.id.saveChangesButton);
 
+        setupMonthSpinner();
+
+        billId = getIntent().getLongExtra(EXTRA_BILL_ID, -1);
+
+        if (billId == -1) {
+            finish();
+            return;
+        }
+
+        loadBill();
+        setupInputListeners();
+        setupButtons();
+        setSaveButtonEnabled(false);
+    }
+
+    private void setupMonthSpinner() {
         ArrayAdapter<String> monthAdapter = new ArrayAdapter<String>(
                 this,
                 android.R.layout.simple_spinner_item,
@@ -82,42 +113,6 @@ public class BillDetailsActivity extends AppCompatActivity {
                 android.R.layout.simple_spinner_dropdown_item
         );
         monthSpinner.setAdapter(monthAdapter);
-
-        rebateSeekBar.setOnSeekBarChangeListener(
-                new SeekBar.OnSeekBarChangeListener() {
-                    @Override
-                    public void onProgressChanged(
-                            SeekBar seekBar, int progress, boolean fromUser) {
-                        rebateLabel.setText("Rebate: " + progress + "%");
-                    }
-
-                    @Override
-                    public void onStartTrackingTouch(SeekBar seekBar) {
-                    }
-
-                    @Override
-                    public void onStopTrackingTouch(SeekBar seekBar) {
-                    }
-                }
-        );
-
-        Button backButton = findViewById(R.id.backButton);
-        backButton.setOnClickListener(view -> finish());
-
-        Button saveChangesButton = findViewById(R.id.saveChangesButton);
-        saveChangesButton.setOnClickListener(view -> saveChanges());
-
-        Button deleteButton = findViewById(R.id.deleteButton);
-        deleteButton.setOnClickListener(view -> confirmDelete());
-
-        billId = getIntent().getLongExtra(EXTRA_BILL_ID, -1);
-
-        if (billId == -1) {
-            finish();
-            return;
-        }
-
-        loadBill();
     }
 
     private void loadBill() {
@@ -165,7 +160,9 @@ public class BillDetailsActivity extends AppCompatActivity {
             finalCostText.setText(
                     "Final cost: RM " + moneyFormat.format(finalCost)
             );
-            messageText.setText("Change the details, then save your changes.");
+            messageText.setText(
+                    "Change a detail, recalculate, then save your changes."
+            );
         }
 
         cursor.close();
@@ -180,11 +177,107 @@ public class BillDetailsActivity extends AppCompatActivity {
         }
     }
 
-    private void saveChanges() {
+    private void setupInputListeners() {
+        monthSpinner.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id) {
+                        if (firstMonthSelection) {
+                            firstMonthSelection = false;
+                        } else {
+                            markEstimateOutOfDate();
+                        }
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                }
+        );
+
+        unitsInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(
+                    CharSequence text, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence text, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable text) {
+                unitsInput.setError(null);
+                markEstimateOutOfDate();
+            }
+        });
+
+        rebateSeekBar.setOnSeekBarChangeListener(
+                new SeekBar.OnSeekBarChangeListener() {
+                    @Override
+                    public void onProgressChanged(
+                            SeekBar seekBar, int progress, boolean fromUser) {
+                        rebateLabel.setText("Rebate: " + progress + "%");
+
+                        if (fromUser) {
+                            markEstimateOutOfDate();
+                        }
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(SeekBar seekBar) {
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(SeekBar seekBar) {
+                    }
+                }
+        );
+    }
+
+    private void setupButtons() {
+        Button backButton = findViewById(R.id.backButton);
+        backButton.setOnClickListener(view -> finish());
+
+        Button recalculateButton = findViewById(R.id.recalculateButton);
+        recalculateButton.setOnClickListener(view -> recalculateEstimate());
+
+        saveChangesButton.setOnClickListener(view -> saveChanges());
+
+        Button deleteButton = findViewById(R.id.deleteButton);
+        deleteButton.setOnClickListener(view -> confirmDelete());
+    }
+
+    private void markEstimateOutOfDate() {
+        if (estimateReadyToSave) {
+            estimateReadyToSave = false;
+            setSaveButtonEnabled(false);
+
+            totalChargesText.setText(
+                    "Total charges: Recalculate estimate"
+            );
+            finalCostText.setText(
+                    "Final cost: Recalculate estimate"
+            );
+            messageText.setText(
+                    "Details changed. Recalculate before saving."
+            );
+        }
+    }
+
+    private void recalculateEstimate() {
         String unitsText = unitsInput.getText().toString().trim();
 
         if (unitsText.isEmpty()) {
             unitsInput.setError("Please enter electricity usage.");
+            messageText.setText("Enter a value from 1 to 1,000 kWh.");
+            estimateReadyToSave = false;
+            setSaveButtonEnabled(false);
             return;
         }
 
@@ -194,26 +287,61 @@ public class BillDetailsActivity extends AppCompatActivity {
             units = Integer.parseInt(unitsText);
         } catch (NumberFormatException e) {
             unitsInput.setError("Enter a whole number.");
+            messageText.setText(
+                    "Usage must be a whole number from 1 to 1,000."
+            );
+            estimateReadyToSave = false;
+            setSaveButtonEnabled(false);
             return;
         }
 
         if (units < 1 || units > 1000) {
             unitsInput.setError("Usage must be from 1 to 1,000 kWh.");
+            messageText.setText("Please correct the electricity usage.");
+            estimateReadyToSave = false;
+            setSaveButtonEnabled(false);
             return;
         }
 
-        double total = calculateCharges(units);
-        int rebate = rebateSeekBar.getProgress();
-        double finalCost = total * (1 - rebate / 100.0);
-        String month = monthSpinner.getSelectedItem().toString();
+        pendingMonth = monthSpinner.getSelectedItem().toString();
+        pendingUnits = units;
+        pendingRebate = rebateSeekBar.getProgress();
+        pendingTotalCharges = calculateCharges(units);
+        pendingFinalCost = pendingTotalCharges
+                * (1 - pendingRebate / 100.0);
+
+        DecimalFormat moneyFormat = new DecimalFormat("#,##0.###");
+        totalChargesText.setText(
+                "Total charges: RM "
+                        + moneyFormat.format(pendingTotalCharges)
+        );
+        finalCostText.setText(
+                "Final cost: RM "
+                        + moneyFormat.format(pendingFinalCost)
+        );
+
+        estimateReadyToSave = true;
+        setSaveButtonEnabled(true);
+        messageText.setText(
+                "Review the updated estimate, then save your changes."
+        );
+    }
+
+    private void saveChanges() {
+        if (!estimateReadyToSave) {
+            messageText.setText(
+                    "Recalculate the estimate before saving changes."
+            );
+            return;
+        }
 
         int rowsUpdated = databaseHelper.updateBill(
                 billId,
-                month,
-                units,
-                rebate,
-                total,
-                finalCost
+                pendingMonth,
+                pendingUnits,
+                pendingRebate,
+                pendingTotalCharges,
+                pendingFinalCost
         );
 
         if (rowsUpdated > 0) {
@@ -226,11 +354,24 @@ public class BillDetailsActivity extends AppCompatActivity {
         }
     }
 
+    private void setSaveButtonEnabled(boolean enabled) {
+        saveChangesButton.setEnabled(enabled);
+
+        int color = enabled
+                ? Color.parseColor("#174A45")
+                : Color.parseColor("#AABDB6");
+
+        saveChangesButton.setBackgroundTintList(
+                ColorStateList.valueOf(color)
+        );
+    }
+
     private double calculateCharges(int units) {
         if (units <= 200) {
             return units * 0.218;
         } else if (units <= 300) {
-            return (200 * 0.218) + ((units - 200) * 0.334);
+            return (200 * 0.218)
+                    + ((units - 200) * 0.334);
         } else if (units <= 600) {
             return (200 * 0.218)
                     + (100 * 0.334)
