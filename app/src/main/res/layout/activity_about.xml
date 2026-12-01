@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="18dp">
 
         <Button
             android:id="@+id/backButton"
@@ -23,17 +23,17 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="12dp"
             android:text="About KiraWatt"
             android:textColor="#174A45"
-            android:textSize="28sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <ImageView
-            android:layout_width="104dp"
-            android:layout_height="104dp"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
             android:layout_gravity="center_horizontal"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="12dp"
             android:contentDescription="Student profile photo"
             android:scaleType="centerCrop"
             android:src="@drawable/img" />
@@ -41,100 +41,108 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="14dp"
             android:text="STUDENT INFORMATION"
             android:textColor="#174A45"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="5dp"
             android:text="Full name: MUHAMMAD AIMAN BIN ASAN"
             android:textColor="#111111"
-            android:textSize="16sp" />
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:text="Student ID: 2024680952"
             android:textColor="#111111"
-            android:textSize="16sp" />
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="CDCS240 - BACHELOR OF INFORMATION TECHNOLOGY (HONS.)"
+            android:layout_marginTop="4dp"
+            android:text="Programme: CDCS240 - Bachelor of Information Technology (Hons.)"
             android:textColor="#111111"
-            android:textSize="16sp" />
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="4dp"
+            android:text="Course: ICT602 - Mobile Technology and Development"
+            android:textColor="#111111"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:text="ABOUT THE APP"
             android:textColor="#174A45"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="5dp"
             android:text="KiraWatt estimates monthly electricity charges using the tariff blocks in the ICT602 assignment. It applies a rebate and lets you review an estimate before saving it on this device."
             android:textColor="#111111"
-            android:textSize="15sp" />
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="16dp"
             android:text="HOW TO USE KIRAWATT"
             android:textColor="#174A45"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:lineSpacingExtra="4dp"
+            android:layout_marginTop="5dp"
+            android:lineSpacingExtra="2dp"
             android:text="1. Choose a billing month.\n2. Enter electricity usage from 1 to 1,000 kWh.\n3. Choose a rebate from 0% to 5% using the slider.\n4. Tap Calculate bill and review the estimate.\n5. Tap Save bill to store it.\n6. Open Saved bills and tap an estimate to view, edit, or delete it."
             android:textColor="#111111"
-            android:textSize="15sp" />
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="16dp"
             android:text="APP WEBSITE"
             android:textColor="#174A45"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/appUrlText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="5dp"
             android:autoLink="web"
             android:linksClickable="true"
             android:text="https://github.com/AimanAsan/KiraWatt"
             android:textColor="#111111"
             android:textColorLink="#111111"
-            android:textSize="15sp" />
+            android:textSize="14sp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="16dp"
             android:gravity="center"
             android:text="Copyright © 2026 KiraWatt"
             android:textColor="#111111"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
     </LinearLayout>
 </ScrollView>
