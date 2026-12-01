@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FBF7EF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <Button
+            android:id="@+id/backButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#D8E8E1"
+            android:text="Back to calculator"
+            android:textAllCaps="false"
+            android:textColor="#174A45" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="About KiraWatt"
+            android:textColor="#174A45"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:layout_width="104dp"
+            android:layout_height="104dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:background="#D8E8E1"
+            android:contentDescription="Temporary photo placeholder"
+            android:padding="24dp"
+            android:src="@android:drawable/ic_menu_camera"
+            android:tint="#174A45" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Replace this icon with your photo"
+            android:textColor="#61716C"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="STUDENT INFORMATION"
+            android:textColor="#174A45"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Full name: Replace with your full name"
+            android:textColor="#33423D"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Student ID: Replace with your student ID"
+            android:textColor="#33423D"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Course: ICT602 - Mobile Technology and Development"
+            android:textColor="#33423D"
+            android:textSize="16sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="ABOUT THE APP"
+            android:textColor="#174A45"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="KiraWatt estimates monthly electricity charges using the tariff blocks in the ICT602 assignment. It also applies a rebate and saves estimates on this device."
+            android:textColor="#33423D"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="HOW TO USE KIRAWATT"
+            android:textColor="#174A45"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="1. Choose a billing month.\n2. Enter electricity usage from 1 to 1,000 kWh.\n3. Choose a rebate from 0% to 5% using the slider.\n4. Tap Calculate bill to see and save the estimate.\n5. Open Saved bills and tap an estimate to view, edit, or delete it."
+            android:lineSpacingExtra="4dp"
+            android:textColor="#33423D"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="APP WEBSITE"
+            android:textColor="#174A45"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/appUrlText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="https://github.com/your-username/kirawatt"
+            android:textColor="#087E9B"
+            android:textSize="15sp"
+            android:autoLink="web"
+            android:linksClickable="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:gravity="center"
+            android:text="Copyright © 2026 KiraWatt"
+            android:textColor="#61716C"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</ScrollView>
