@@ -23,6 +23,16 @@ public class AboutActivity extends AppCompatActivity {
         appUrlText.setLinkTextColor(Color.BLACK);
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottomNavigationView);
+
+        bottomNavigation.setSelectedItemId(R.id.nav_about);
+    }
+
     private void setupBottomNavigation() {
         BottomNavigationView bottomNavigation =
                 findViewById(R.id.bottomNavigationView);

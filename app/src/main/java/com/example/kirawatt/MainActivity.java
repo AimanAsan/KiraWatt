@@ -8,6 +8,7 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -65,12 +66,12 @@ public class MainActivity extends AppCompatActivity {
         updateSaveButtonStyle(false);
 
         monthSpinner.setOnItemSelectedListener(
-                new android.widget.AdapterView.OnItemSelectedListener() {
+                new AdapterView.OnItemSelectedListener() {
                     private boolean firstSelection = true;
 
                     @Override
                     public void onItemSelected(
-                            android.widget.AdapterView<?> parent,
+                            AdapterView<?> parent,
                             View view,
                             int position,
                             long id) {
@@ -82,8 +83,7 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     @Override
-                    public void onNothingSelected(
-                            android.widget.AdapterView<?> parent) {
+                    public void onNothingSelected(AdapterView<?> parent) {
                     }
                 }
         );
@@ -112,6 +112,7 @@ public class MainActivity extends AppCompatActivity {
                     public void onProgressChanged(
                             SeekBar seekBar, int progress, boolean fromUser) {
                         rebateLabel.setText("Rebate: " + progress + "%");
+
                         if (fromUser) {
                             invalidateEstimate();
                         }
@@ -129,7 +130,18 @@ public class MainActivity extends AppCompatActivity {
 
         Button calculateButton = findViewById(R.id.calculateButton);
         calculateButton.setOnClickListener(view -> calculateBill());
+
         saveBillButton.setOnClickListener(view -> saveBill());
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottomNavigationView);
+
+        bottomNavigation.setSelectedItemId(R.id.nav_calculate);
     }
 
     private void setupMonthSpinner() {
@@ -242,6 +254,7 @@ public class MainActivity extends AppCompatActivity {
                 "Total charges: RM "
                         + moneyFormat.format(pendingTotalCharges)
         );
+
         finalCostText.setText(
                 "Estimated cost: RM "
                         + moneyFormat.format(pendingFinalCost)
@@ -252,6 +265,7 @@ public class MainActivity extends AppCompatActivity {
         saveBillButton.setEnabled(true);
         saveBillButton.setText("Save bill");
         updateSaveButtonStyle(true);
+
         messageText.setText(
                 "Review the estimate above, then tap Save bill."
         );

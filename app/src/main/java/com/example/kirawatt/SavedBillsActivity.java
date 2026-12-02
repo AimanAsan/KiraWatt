@@ -44,6 +44,17 @@ public class SavedBillsActivity extends AppCompatActivity {
         });
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottomNavigationView);
+
+        bottomNavigation.setSelectedItemId(R.id.nav_saved_bills);
+        loadBills();
+    }
+
     private void setupBottomNavigation() {
         BottomNavigationView bottomNavigation =
                 findViewById(R.id.bottomNavigationView);
@@ -74,12 +85,6 @@ public class SavedBillsActivity extends AppCompatActivity {
                         | Intent.FLAG_ACTIVITY_SINGLE_TOP
         );
         startActivity(intent);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        loadBills();
     }
 
     private void loadBills() {
