@@ -139,27 +139,6 @@
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF" />
 
-            <Button
-                android:id="@+id/saveBillButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="#AABDB6"
-                android:enabled="false"
-                android:minHeight="52dp"
-                android:text="Save bill (calculate first)"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF" />
-
-            <TextView
-                android:id="@+id/messageText"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Calculate first, review the estimate, then save it."
-                android:textColor="#61716C"
-                android:textSize="14sp" />
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -196,6 +175,27 @@
                     android:textSize="21sp"
                     android:textStyle="bold" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/messageText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="Calculate first, then review the estimate and save it."
+                android:textColor="#61716C"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/saveBillButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="#AABDB6"
+                android:enabled="false"
+                android:minHeight="52dp"
+                android:text="Save bill (calculate first)"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
 
         </LinearLayout>
     </ScrollView>
