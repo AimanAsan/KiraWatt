@@ -5,12 +5,13 @@ import android.database.Cursor;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Button;
 import android.widget.ListView;
 import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.text.DecimalFormat;
 
@@ -31,8 +32,7 @@ public class SavedBillsActivity extends AppCompatActivity {
         billList = findViewById(R.id.billList);
         emptyState = findViewById(R.id.emptyState);
 
-        Button backButton = findViewById(R.id.backButton);
-        backButton.setOnClickListener(view -> finish());
+        setupBottomNavigation();
 
         billList.setOnItemClickListener((parent, view, position, id) -> {
             Intent intent = new Intent(
@@ -42,6 +42,38 @@ public class SavedBillsActivity extends AppCompatActivity {
             intent.putExtra(BillDetailsActivity.EXTRA_BILL_ID, id);
             startActivity(intent);
         });
+    }
+
+    private void setupBottomNavigation() {
+        BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottomNavigationView);
+
+        bottomNavigation.setSelectedItemId(R.id.nav_saved_bills);
+
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+
+            if (itemId == R.id.nav_saved_bills) {
+                return true;
+            } else if (itemId == R.id.nav_calculate) {
+                openTab(MainActivity.class);
+                return true;
+            } else if (itemId == R.id.nav_about) {
+                openTab(AboutActivity.class);
+                return true;
+            }
+
+            return false;
+        });
+    }
+
+    private void openTab(Class<?> destination) {
+        Intent intent = new Intent(this, destination);
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+        startActivity(intent);
     }
 
     @Override
@@ -88,7 +120,10 @@ public class SavedBillsActivity extends AppCompatActivity {
 
                 if (BillDatabaseHelper.COLUMN_MONTH.equals(columnName)) {
                     textView.setTextSize(18);
-                    textView.setTypeface(null, android.graphics.Typeface.BOLD);
+                    textView.setTypeface(
+                            null,
+                            android.graphics.Typeface.BOLD
+                    );
                     return false;
                 }
 

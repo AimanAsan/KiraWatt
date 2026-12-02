@@ -8,7 +8,6 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
@@ -17,6 +16,8 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import java.text.DecimalFormat;
 
@@ -45,7 +46,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        setTitle("KiraWatt");
+        setTitle("KiraWatt - Calculate");
 
         monthSpinner = findViewById(R.id.monthSpinner);
         unitsInput = findViewById(R.id.unitsInput);
@@ -57,52 +58,19 @@ public class MainActivity extends AppCompatActivity {
         saveBillButton = findViewById(R.id.saveBillButton);
         databaseHelper = new BillDatabaseHelper(this);
 
-        String[] months = {
-                "January", "February", "March", "April",
-                "May", "June", "July", "August",
-                "September", "October", "November", "December"
-        };
-
-        ArrayAdapter<String> monthAdapter = new ArrayAdapter<String>(
-                this,
-                android.R.layout.simple_spinner_item,
-                months
-        ) {
-            @Override
-            public View getView(
-                    int position, View convertView, ViewGroup parent) {
-                View row = super.getView(position, convertView, parent);
-                ((TextView) row).setTextColor(Color.BLACK);
-                return row;
-            }
-
-            @Override
-            public View getDropDownView(
-                    int position, View convertView, ViewGroup parent) {
-                View row = super.getDropDownView(
-                        position, convertView, parent
-                );
-                ((TextView) row).setTextColor(Color.BLACK);
-                row.setBackgroundColor(Color.WHITE);
-                return row;
-            }
-        };
-
-        monthAdapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
-        monthSpinner.setAdapter(monthAdapter);
+        setupMonthSpinner();
+        setupBottomNavigation();
 
         saveBillButton.setEnabled(false);
         updateSaveButtonStyle(false);
 
         monthSpinner.setOnItemSelectedListener(
-                new AdapterView.OnItemSelectedListener() {
+                new android.widget.AdapterView.OnItemSelectedListener() {
                     private boolean firstSelection = true;
 
                     @Override
                     public void onItemSelected(
-                            AdapterView<?> parent,
+                            android.widget.AdapterView<?> parent,
                             View view,
                             int position,
                             long id) {
@@ -114,7 +82,8 @@ public class MainActivity extends AppCompatActivity {
                     }
 
                     @Override
-                    public void onNothingSelected(AdapterView<?> parent) {
+                    public void onNothingSelected(
+                            android.widget.AdapterView<?> parent) {
                     }
                 }
         );
@@ -160,24 +129,77 @@ public class MainActivity extends AppCompatActivity {
 
         Button calculateButton = findViewById(R.id.calculateButton);
         calculateButton.setOnClickListener(view -> calculateBill());
-
         saveBillButton.setOnClickListener(view -> saveBill());
+    }
 
-        Button savedBillsButton = findViewById(R.id.savedBillsButton);
-        savedBillsButton.setOnClickListener(view ->
-                startActivity(new Intent(
-                        MainActivity.this,
-                        SavedBillsActivity.class
-                ))
-        );
+    private void setupMonthSpinner() {
+        String[] months = {
+                "January", "February", "March", "April",
+                "May", "June", "July", "August",
+                "September", "October", "November", "December"
+        };
 
-        Button aboutButton = findViewById(R.id.aboutButton);
-        aboutButton.setOnClickListener(view ->
-                startActivity(new Intent(
-                        MainActivity.this,
-                        AboutActivity.class
-                ))
+        ArrayAdapter<String> monthAdapter = new ArrayAdapter<String>(
+                this,
+                android.R.layout.simple_spinner_item,
+                months
+        ) {
+            @Override
+            public View getView(
+                    int position, View convertView, ViewGroup parent) {
+                View row = super.getView(position, convertView, parent);
+                ((TextView) row).setTextColor(Color.BLACK);
+                return row;
+            }
+
+            @Override
+            public View getDropDownView(
+                    int position, View convertView, ViewGroup parent) {
+                View row = super.getDropDownView(
+                        position, convertView, parent
+                );
+                ((TextView) row).setTextColor(Color.BLACK);
+                row.setBackgroundColor(Color.WHITE);
+                return row;
+            }
+        };
+
+        monthAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
         );
+        monthSpinner.setAdapter(monthAdapter);
+    }
+
+    private void setupBottomNavigation() {
+        BottomNavigationView bottomNavigation =
+                findViewById(R.id.bottomNavigationView);
+
+        bottomNavigation.setSelectedItemId(R.id.nav_calculate);
+
+        bottomNavigation.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+
+            if (itemId == R.id.nav_calculate) {
+                return true;
+            } else if (itemId == R.id.nav_saved_bills) {
+                openTab(SavedBillsActivity.class);
+                return true;
+            } else if (itemId == R.id.nav_about) {
+                openTab(AboutActivity.class);
+                return true;
+            }
+
+            return false;
+        });
+    }
+
+    private void openTab(Class<?> destination) {
+        Intent intent = new Intent(this, destination);
+        intent.addFlags(
+                Intent.FLAG_ACTIVITY_CLEAR_TOP
+                        | Intent.FLAG_ACTIVITY_SINGLE_TOP
+        );
+        startActivity(intent);
     }
 
     private void calculateBill() {
@@ -230,7 +252,6 @@ public class MainActivity extends AppCompatActivity {
         saveBillButton.setEnabled(true);
         saveBillButton.setText("Save bill");
         updateSaveButtonStyle(true);
-
         messageText.setText(
                 "Review the estimate above, then tap Save bill."
         );

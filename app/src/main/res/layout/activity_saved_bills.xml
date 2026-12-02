@@ -3,54 +3,54 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FBF7EF"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:orientation="vertical">
 
-    <Button
-        android:id="@+id/backButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:backgroundTint="#D8E8E1"
-        android:text="Back to calculator"
-        android:textAllCaps="false"
-        android:textColor="#174A45" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="Saved bills"
-        android:textColor="#174A45"
-        android:textSize="28sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="Your saved estimates. Tap a bill to open its details."
-        android:textColor="#61716C"
-        android:textSize="14sp" />
-
-    <TextView
-        android:id="@+id/emptyState"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="28dp"
-        android:gravity="center"
-        android:text="No bills saved yet. Calculate a bill first."
-        android:textColor="#61716C"
-        android:textSize="16sp"
-        android:visibility="gone" />
-
-    <ListView
-        android:id="@+id/billList"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
         android:layout_weight="1"
-        android:background="#FFFFFF"
-        android:divider="#D8E8E1"
-        android:dividerHeight="1dp" />
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Saved bills"
+            android:textColor="#174A45"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Your saved estimates. Tap a bill to open its details."
+            android:textColor="#61716C"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/emptyState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center"
+            android:text="No bills saved yet. Calculate a bill first."
+            android:textColor="#61716C"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <ListView
+            android:id="@+id/billList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_weight="1"
+            android:background="#FFFFFF"
+            android:divider="#D8E8E1"
+            android:dividerHeight="1dp" />
+
+    </LinearLayout>
+
+    <include layout="@layout/view_bottom_navigation" />
 
 </LinearLayout>
